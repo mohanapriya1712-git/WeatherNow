@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherNow - Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <h1>☀️ WeatherNow</h1>
+            <p>Your daily weather companion</p>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <form id="weather-form">
+                <label for="city-input">Search for a city</label>
+
+                <div class="search-box">
+                    <input
+                        type="text"
+                        id="city-input"
+                        placeholder="Enter city name..."
+                        aria-label="Enter city name"
+                    >
+                    <button type="submit">Search</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Current Weather -->
+        <section class="current-weather">
+
+            <h2>Current Weather</h2>
+
+            <div class="weather-info">
+
+                <div>
+                    <div class="city-heading">
+                        <span class="location-icon">📍</span>
+                        <h3 class="city-name">Hyderabad</h3>
+                    </div>
+
+                    <p class="condition">Sunny</p>
+
+                    <h1 class="current-temp">32°C</h1>
+                </div>
+
+                <div class="weather-icon">☀️</div>
+
+            </div>
+
+            <!-- Weather Details -->
+            <div class="weather-details">
+
+                <div>
+                    <span>💨 Wind Speed</span>
+                    <strong>12 km/h</strong>
+                </div>
+
+                <div>
+                    <span>💧 Humidity</span>
+                    <strong>45%</strong>
+                </div>
+
+            </div>
+
+            <!-- Sunrise and Sunset -->
+            <div class="sun-time-section">
+
+                <div class="sun-time-card">
+
+                    <span class="sun-time-icon">🌅</span>
+
+                    <div>
+                        <p>Sunrise</p>
+                        <h3 class="sunrise-time">06:15 AM</h3>
+                    </div>
+
+                </div>
+
+                <div class="sun-time-card">
+
+                    <span class="sun-time-icon">🌇</span>
+
+                    <div>
+                        <p>Sunset</p>
+                        <h3 class="sunset-time">06:20 PM</h3>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 7-Day Forecast -->
+        <section class="forecast-section">
+
+            <h2>7-Day Forecast</h2>
+
+            <div class="forecast-container">
+
+                <div class="forecast-card">
+                    <h3>Mon</h3>
+                    <span>☀️</span>
+                    <p>34° / 25°</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Tue</h3>
+                    <span>🌤️</span>
+                    <p>32° / 24°</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Wed</h3>
+                    <span>☁️</span>
+                    <p>30° / 23°</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Thu</h3>
+                    <span>🌧️</span>
+                    <p>28° / 22°</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Fri</h3>
+                    <span>⛅</span>
+                    <p>31° / 24°</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Sat</h3>
+                    <span>☀️</span>
+                    <p>35° / 26°</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Sun</h3>
+                    <span>🌤️</span>
+                    <p>33° / 25°</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>WeatherNow © 2026 | Developed by P Mohana Priya</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
