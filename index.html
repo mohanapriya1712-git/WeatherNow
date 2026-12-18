@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WeatherNow - Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <h1>☀️ WeatherNow</h1>
+            <p>Your daily weather companion</p>
+        </header>
+
+
+        <!-- Search Section -->
+        <section class="search-section">
+
+            <form id="weather-form">
+
+                <label for="city-input">
+                    Search for a city
+                </label>
+
+                <div class="search-box">
+
+                    <input
+                        type="text"
+                        id="city-input"
+                        placeholder="Enter city name..."
+                        aria-label="Enter city name"
+                    >
+
+                    <button type="submit">
+                        Search
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- Search Message -->
+            <p id="search-message" role="status"></p>
+
+        </section>
+
+
+        <!-- Current Weather -->
+        <section class="current-weather">
+
+            <div class="weather-heading">
+
+                <h2>Current Weather</h2>
+
+                <!-- Celsius / Fahrenheit Toggle -->
+                <button
+                    id="unit-toggle"
+                    type="button"
+                >
+                    Switch to °F
+                </button>
+
+            </div>
+
+
+            <!-- Weather Information -->
+            <div class="weather-info">
+
+                <div>
+
+                    <div class="city-heading">
+
+                        <span class="location-icon">
+                            📍
+                        </span>
+
+                        <h3 class="city-name">
+                            Hyderabad
+                        </h3>
+
+                    </div>
+
+                    <p class="condition">
+                        Sunny
+                    </p>
+
+                    <h1 class="current-temp">
+                        32°C
+                    </h1>
+
+                </div>
+
+
+                <div class="weather-icon">
+                    ☀️
+                </div>
+
+            </div>
+
+
+            <!-- Weather Details -->
+            <div class="weather-details">
+
+                <div>
+                    <span>💨 Wind Speed</span>
+                    <strong class="wind-speed">
+                        12 km/h
+                    </strong>
+                </div>
+
+                <div>
+                    <span>💧 Humidity</span>
+                    <strong class="humidity">
+                        45%
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <!-- Sunrise and Sunset -->
+            <div class="sun-time-section">
+
+                <div class="sun-time-card">
+
+                    <span class="sun-time-icon">
+                        🌅
+                    </span>
+
+                    <div>
+                        <p>Sunrise</p>
+
+                        <h3 class="sunrise-time">
+                            06:15 AM
+                        </h3>
+                    </div>
+
+                </div>
+
+
+                <div class="sun-time-card">
+
+                    <span class="sun-time-icon">
+                        🌇
+                    </span>
+
+                    <div>
+                        <p>Sunset</p>
+
+                        <h3 class="sunset-time">
+                            06:20 PM
+                        </h3>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 7-Day Forecast -->
+        <section class="forecast-section">
+
+            <h2>7-Day Forecast</h2>
+
+            <!-- JavaScript creates forecast cards here -->
+            <div
+                class="forecast-container"
+                id="forecast-container"
+            >
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer>
+
+            <p>
+                WeatherNow © 2026 |
+                Developed by P Mohana Priya
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
