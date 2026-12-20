@@ -1,9 +1,19 @@
 
-// WeatherNow - Week 3: Live Weather using Open-Meteo API
+// WeatherNow - Week 4: Saved Cities, LocalStorage & Live Weather
 
-let unit = "C";
+let unit = localStorage.getItem("weatherUnit") || "C";
 let currentWeatherData = null;
 let forecastWeatherData = [];
+let currentLocation = null;
+
+let savedCities = [];
+
+try {
+    savedCities = JSON.parse(localStorage.getItem("savedCities")) || [];
+    if (!Array.isArray(savedCities)) savedCities = [];
+} catch (error) {
+    savedCities = [];
+}
 
 // HTML elements
 const cityName = document.querySelector(".city-name");
@@ -16,6 +26,10 @@ const form = document.getElementById("weather-form");
 const cityInput = document.getElementById("city-input");
 const searchMessage = document.getElementById("search-message");
 const searchButton = form.querySelector('button[type="submit"]');
+
+// Week 4 elements
+const saveCityButton = document.getElementById("save-city-button");
+const savedCitiesContainer = document.getElementById("saved-cities-container");
 
 // Convert Celsius to Fahrenheit
 function toFahrenheit(celsius) {
@@ -64,6 +78,11 @@ function getWeatherEmoji(code) {
     return "🌤️";
 }
 
+// Save data to localStorage
+function saveToStorage() {
+    localStorage.setItem("savedCities", JSON.stringify(savedCities));
+}
+
 // API 1: Get city coordinates
 async function getCoordinates(city) {
     const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
@@ -75,8 +94,6 @@ async function getCoordinates(city) {
     }
 
     const data = await response.json();
-
-    console.log("Geocoding data:", data);
 
     if (!data.results || data.results.length === 0) {
         return null;
@@ -95,11 +112,7 @@ async function getWeather(lat, lon) {
         throw new Error("Unable to get weather information.");
     }
 
-    const data = await response.json();
-
-    console.log("Weather data:", data);
-
-    return data;
+    return await response.json();
 }
 
 // Display current weather
@@ -154,7 +167,7 @@ function renderForecast(days) {
     });
 }
 
-// Convert API data into our dashboard format
+// Convert API data into dashboard format
 function prepareWeatherData(city, apiData) {
     const current = apiData.current;
     const daily = apiData.daily;
@@ -189,7 +202,7 @@ function prepareWeatherData(city, apiData) {
     });
 }
 
-// Render the complete dashboard
+// Render complete dashboard
 function renderWeather() {
     if (!currentWeatherData) return;
 
@@ -197,18 +210,40 @@ function renderWeather() {
     renderForecast(forecastWeatherData);
 }
 
-// Main function to search and display weather
-async function loadWeather(city) {
+// Remember the last searched city
+function rememberLastCity(location) {
+    localStorage.setItem("lastSearchedCity", JSON.stringify({
+        name: location.name,
+        latitude: location.latitude,
+        longitude: location.longitude
+    }));
+}
+
+// Main function: search a city or load saved coordinates
+async function loadWeather(cityOrLocation) {
     searchButton.disabled = true;
     searchMessage.textContent = "Loading weather data...";
     forecastContainer.innerHTML = "";
 
-    try {
-        const location = await getCoordinates(city);
+    if (saveCityButton) {
+        saveCityButton.disabled = true;
+    }
 
-        if (!location) {
-            searchMessage.textContent = "City not found. Please try another city.";
-            return;
+    try {
+        let location;
+
+        // Saved cities already have coordinates.
+        // Search cities need geocoding first.
+        if (typeof cityOrLocation === "string") {
+            location = await getCoordinates(cityOrLocation);
+
+            if (!location) {
+                searchMessage.textContent =
+                    "City not found. Please try another city.";
+                return;
+            }
+        } else {
+            location = cityOrLocation;
         }
 
         const weatherData = await getWeather(
@@ -217,13 +252,27 @@ async function loadWeather(city) {
         );
 
         const displayCity = location.name +
-            (location.country ? ", " + location.country : "");
+            (location.country && !location.name.includes(location.country)
+                ? ", " + location.country
+                : "");
+
+        currentLocation = {
+            name: displayCity,
+            latitude: location.latitude,
+            longitude: location.longitude
+        };
 
         prepareWeatherData(displayCity, weatherData);
         renderWeather();
 
+        rememberLastCity(currentLocation);
+
         searchMessage.textContent =
             "Live weather updated for " + displayCity;
+
+        if (saveCityButton) {
+            saveCityButton.disabled = false;
+        }
 
     } catch (error) {
         console.error("Weather error:", error);
@@ -234,6 +283,83 @@ async function loadWeather(city) {
     } finally {
         searchButton.disabled = false;
     }
+}
+
+// Save current city to favourites
+function saveCurrentCity() {
+    if (!currentLocation) return;
+
+    const alreadySaved = savedCities.some(function(city) {
+        return city.name.toLowerCase() ===
+            currentLocation.name.toLowerCase();
+    });
+
+    if (alreadySaved) {
+        searchMessage.textContent = "This city is already saved!";
+        return;
+    }
+
+    savedCities.push({
+        name: currentLocation.name,
+        latitude: currentLocation.latitude,
+        longitude: currentLocation.longitude
+    });
+
+    saveToStorage();
+    renderSavedCities();
+
+    searchMessage.textContent =
+        currentLocation.name + " added to your saved cities!";
+}
+
+// Display saved city chips
+function renderSavedCities() {
+    if (!savedCitiesContainer) return;
+
+    savedCitiesContainer.innerHTML = "";
+
+    if (savedCities.length === 0) {
+        savedCitiesContainer.textContent = "No saved cities yet.";
+        return;
+    }
+
+    savedCities.forEach(function(city, index) {
+        const chip = document.createElement("div");
+        chip.className = "saved-city-chip";
+
+        const loadButton = document.createElement("button");
+        loadButton.type = "button";
+        loadButton.className = "saved-city-load";
+        loadButton.textContent = city.name;
+        loadButton.setAttribute("aria-label", "Load weather for " + city.name);
+
+        loadButton.addEventListener("click", function() {
+            loadWeather(city);
+        });
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "remove-city-button";
+        removeButton.textContent = "×";
+        removeButton.setAttribute("aria-label", "Remove " + city.name);
+
+        removeButton.addEventListener("click", function() {
+            removeSavedCity(index);
+        });
+
+        chip.append(loadButton, removeButton);
+        savedCitiesContainer.appendChild(chip);
+    });
+}
+
+// Remove a saved city
+function removeSavedCity(index) {
+    savedCities.splice(index, 1);
+
+    saveToStorage();
+    renderSavedCities();
+
+    searchMessage.textContent = "Saved city removed.";
 }
 
 // Search form
@@ -251,18 +377,46 @@ form.addEventListener("submit", function(event) {
     cityInput.value = "";
 });
 
+// Save city button
+if (saveCityButton) {
+    saveCityButton.addEventListener("click", saveCurrentCity);
+}
+
 // Celsius / Fahrenheit toggle
 unitToggle.addEventListener("click", function() {
-    if (unit === "C") {
-        unit = "F";
-        unitToggle.textContent = "Switch to °C";
-    } else {
-        unit = "C";
-        unitToggle.textContent = "Switch to °F";
-    }
+    unit = unit === "C" ? "F" : "C";
 
+    localStorage.setItem("weatherUnit", unit);
+
+    updateUnitButton();
     renderWeather();
 });
 
-// Load Hyderabad weather when the page opens
-loadWeather("Hyderabad");
+// Update unit button text
+function updateUnitButton() {
+    unitToggle.textContent =
+        unit === "C" ? "Switch to °F" : "Switch to °C";
+}
+
+// Start the app
+renderSavedCities();
+updateUnitButton();
+
+let lastCity = null;
+
+try {
+    lastCity = JSON.parse(localStorage.getItem("lastSearchedCity"));
+} catch (error) {
+    lastCity = null;
+}
+
+if (
+    lastCity &&
+    lastCity.name &&
+    Number.isFinite(lastCity.latitude) &&
+    Number.isFinite(lastCity.longitude)
+) {
+    loadWeather(lastCity);
+} else {
+    loadWeather("Hyderabad");
+}

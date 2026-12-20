@@ -12,6 +12,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: Arial, sans-serif;
     min-height: 100vh;
@@ -21,6 +25,7 @@ body {
 }
 
 .container {
+    width: 100%;
     max-width: 1100px;
     margin: auto;
 }
@@ -60,9 +65,9 @@ body {
 
 .search-box input {
     flex: 1;
+    min-width: 0;
     padding: 14px;
     border: none;
-    outline: none;
     border-radius: 10px;
     font-size: 16px;
 }
@@ -86,6 +91,60 @@ body {
     margin-top: 12px;
     color: #fde68a;
     font-size: 14px;
+}
+
+/* Saved Cities */
+.saved-cities-section {
+    background: rgba(255,255,255,0.1);
+    padding: 22px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.saved-cities-section h2 {
+    margin-bottom: 15px;
+}
+
+.saved-cities-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.saved-city-chip {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.saved-city-load {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.saved-city-load:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.remove-city-button {
+    background: rgba(239,68,68,0.8);
+    color: white;
+    border: none;
+    padding: 9px 12px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.remove-city-button:hover {
+    background: #dc2626;
 }
 
 /* Current Weather */
@@ -114,7 +173,8 @@ body {
 }
 
 /* Temperature Toggle */
-#unit-toggle {
+#unit-toggle,
+#save-city-button {
     padding: 11px 18px;
     border: 1px solid rgba(255,255,255,0.4);
     border-radius: 10px;
@@ -125,9 +185,23 @@ body {
     transition: 0.3s;
 }
 
-#unit-toggle:hover {
+#unit-toggle:hover,
+#save-city-button:hover {
     background: rgba(255,255,255,0.35);
     transform: translateY(-2px);
+}
+
+#save-city-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.city-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
 .weather-info {
@@ -140,6 +214,7 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
+    flex-wrap: wrap;
 }
 
 .location-icon {
@@ -278,19 +353,21 @@ footer {
     font-size: 14px;
 }
 
-/* Mobile Responsive */
-@media (max-width: 600px) {
+/* Keyboard Focus Accessibility */
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #facc15;
+    outline-offset: 3px;
+}
+
+/* Tablet and Mobile Responsive */
+@media (max-width: 768px) {
     body {
         padding: 20px 12px;
     }
 
     .header h1 {
-        font-size: 30px;
-    }
-
-    .weather-heading {
-        align-items: flex-start;
-        flex-direction: column;
+        font-size: 32px;
     }
 
     .weather-info {
@@ -298,19 +375,78 @@ footer {
     }
 
     .current-temp {
-        font-size: 42px;
+        font-size: 45px;
     }
 
-    .weather-icon {
-        font-size: 55px;
+    .forecast-card {
+        min-width: 28%;
+    }
+}
+
+/* Small Mobile Screens - 375px */
+@media (max-width: 600px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .search-section,
+    .saved-cities-section {
+        padding: 16px;
     }
 
     .search-box {
         flex-direction: column;
     }
 
+    .search-box input,
     .search-box button {
         width: 100%;
+    }
+
+    .weather-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .city-actions {
+        width: 100%;
+    }
+
+    .city-actions button {
+        flex: 1;
+    }
+
+    .weather-info {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .current-weather {
+        padding: 20px 15px;
+    }
+
+    .city-name {
+        font-size: 21px;
+    }
+
+    .current-temp {
+        font-size: 38px;
+    }
+
+    .weather-icon {
+        font-size: 50px;
+    }
+
+    .weather-details {
+        gap: 10px;
+    }
+
+    .weather-details div {
+        min-width: 100%;
     }
 
     .sun-time-section {
@@ -321,7 +457,17 @@ footer {
         width: 100%;
     }
 
+    .forecast-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .forecast-card {
-        min-width: 40%;
+        min-width: 0;
+        padding: 15px 8px;
+    }
+
+    .saved-cities-container {
+        gap: 8px;
     }
 }

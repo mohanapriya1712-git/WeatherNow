@@ -1,9 +1,12 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="WeatherNow is a live weather dashboard with a 7-day forecast and saved favourite cities.">
 
     <title>WeatherNow - Weather Dashboard</title>
 
@@ -19,7 +22,6 @@
             <h1>☀️ WeatherNow</h1>
             <p>Your daily weather companion</p>
         </header>
-
 
         <!-- Search Section -->
         <section class="search-section">
@@ -37,6 +39,7 @@
                         id="city-input"
                         placeholder="Enter city name..."
                         aria-label="Enter city name"
+                        autocomplete="off"
                     >
 
                     <button type="submit">
@@ -47,11 +50,28 @@
 
             </form>
 
-            <!-- Search Message -->
-            <p id="search-message" role="status"></p>
+            <p id="search-message" role="status" aria-live="polite">
+                Loading weather...
+            </p>
 
         </section>
 
+        <!-- Saved Favourite Cities -->
+        <section class="saved-cities-section">
+
+            <h2>❤️ Saved Favourite Cities</h2>
+
+            <p>Select a city to view its weather instantly.</p>
+
+            <div
+                id="saved-cities-container"
+                class="saved-cities-container"
+                aria-label="Saved favourite cities"
+            >
+                No saved cities yet.
+            </div>
+
+        </section>
 
         <!-- Current Weather -->
         <section class="current-weather">
@@ -60,16 +80,26 @@
 
                 <h2>Current Weather</h2>
 
-                <!-- Celsius / Fahrenheit Toggle -->
-                <button
-                    id="unit-toggle"
-                    type="button"
-                >
-                    Switch to °F
-                </button>
+                <div class="city-actions">
+
+                    <button
+                        id="save-city-button"
+                        type="button"
+                        disabled
+                    >
+                        ❤️ Save City
+                    </button>
+
+                    <button
+                        id="unit-toggle"
+                        type="button"
+                    >
+                        Switch to °F
+                    </button>
+
+                </div>
 
             </div>
-
 
             <!-- Weather Information -->
             <div class="weather-info">
@@ -78,7 +108,7 @@
 
                     <div class="city-heading">
 
-                        <span class="location-icon">
+                        <span class="location-icon" aria-hidden="true">
                             📍
                         </span>
 
@@ -98,13 +128,11 @@
 
                 </div>
 
-
-                <div class="weather-icon">
+                <div class="weather-icon" aria-hidden="true">
                     ☀️
                 </div>
 
             </div>
-
 
             <!-- Weather Details -->
             <div class="weather-details">
@@ -125,13 +153,12 @@
 
             </div>
 
-
             <!-- Sunrise and Sunset -->
             <div class="sun-time-section">
 
                 <div class="sun-time-card">
 
-                    <span class="sun-time-icon">
+                    <span class="sun-time-icon" aria-hidden="true">
                         🌅
                     </span>
 
@@ -145,10 +172,9 @@
 
                 </div>
 
-
                 <div class="sun-time-card">
 
-                    <span class="sun-time-icon">
+                    <span class="sun-time-icon" aria-hidden="true">
                         🌇
                     </span>
 
@@ -166,21 +192,19 @@
 
         </section>
 
-
         <!-- 7-Day Forecast -->
         <section class="forecast-section">
 
             <h2>7-Day Forecast</h2>
 
-            <!-- JavaScript creates forecast cards here -->
             <div
                 class="forecast-container"
                 id="forecast-container"
+                aria-live="polite"
             >
             </div>
 
         </section>
-
 
         <!-- Footer -->
         <footer>
@@ -194,8 +218,6 @@
 
     </main>
 
-
-    <!-- JavaScript -->
     <script src="script.js"></script>
 
 </body>
