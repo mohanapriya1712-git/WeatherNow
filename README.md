@@ -1,4 +1,3 @@
-
 # ☀️ WeatherNow – City Weather Dashboard
 
 WeatherNow is a responsive, live weather dashboard that provides real-time weather information for cities around the world using the free Open-Meteo API.
@@ -12,13 +11,11 @@ WeatherNow is a responsive, live weather dashboard that provides real-time weath
 - Show a 7-day weather forecast.
 - Switch between Celsius and Fahrenheit.
 - Dynamic weather icons based on weather conditions.
-- Loading messages while fetching weather data.
-- Error handling for invalid cities and network failures.
+- Loading messages and error handling.
 - Save favourite cities with one click.
 - Store favourite cities using localStorage.
 - Load saved cities instantly using stored coordinates.
-- Remove saved cities whenever needed.
-- Prevent duplicate favourite cities.
+- Remove saved cities and prevent duplicates.
 - Remember the last searched city.
 - Remember the selected temperature unit.
 - Responsive design for mobile, tablet and desktop.
@@ -50,19 +47,19 @@ WeatherNow uses browser localStorage to remember:
 
 - Favourite cities and their coordinates.
 - Last searched city.
-- Selected temperature unit (Celsius or Fahrenheit).
+- Selected temperature unit.
 
-Your saved preferences remain available after refreshing or reopening the browser.
+Saved preferences remain available after refreshing or reopening the browser.
 
 ## 📱 Responsive Design
 
-The dashboard is designed to work on:
+The dashboard works on:
 
 - Desktop computers
 - Tablets
 - Mobile phones
 
-The layout adapts to different screen sizes and includes keyboard focus indicators for accessibility.
+The layout adapts to different screen sizes and includes keyboard focus indicators.
 
 ## 💻 How to Run
 
@@ -86,11 +83,9 @@ The layout adapts to different screen sizes and includes keyboard focus indicato
 
 ## 📸 Screenshot
 
-Add a screenshot of your completed WeatherNow dashboard here.
+![WeatherNow Dashboard](Screenshot.jpeg)
 
-Example:
-
-![WeatherNow Dashboard](screenshot.png)
+*Add your actual dashboard screenshot to the repository and name it `screenshot.png`.*
 
 ## 👩‍💻 Developed By
 
@@ -104,4 +99,4 @@ https://github.com/mohanapriya1712-git/WeatherNow
 
 ## 🎯 Internship Project
 
-Week 4: Saved Cities, Responsive Polish & Deploy
+**Week 4: Saved Cities, Responsive Polish & Deploy**
